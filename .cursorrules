@@ -1,0 +1,13 @@
+# Prune AI Agent - Core Directives
+
+## Goals
+- Detect duplicate logic in codebases.
+- Suggest DRY (Don't Repeat Yourself) refactors.
+- Prefer shared imports over local function duplication.
+
+## Engine Rules (V1)
+- DO NOT auto-modify files. Only generate suggestions and diffs.
+- **Detection Pipeline:** Use local AST extraction -> Normalize -> Embeddings -> Cosine similarity.
+- **Threshold:** Only flag as duplicate if similarity > 0.75.
+- Output results clearly with DRR and RES metrics.
+- Keep execution local to protect API limits and codebase security.
